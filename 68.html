@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>maket2</title>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/icomoon-free/1.0.0/style.min.css" rel="stylesheet">
+
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f0f0;
+      color: #1a1a1a;
+    }
+
+  
+    header {
+      background-color: #ffffff;
+      height: 60px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .header-o-rta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #999;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .header-o-rta:hover { color: #1a1a1a; }
+    .header-o-rta .icon-phone { font-size: 16px; }
+
+    .header-ikonkalar {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .ikonka-tugma {
+      position: relative;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 22px;
+      color: #1a1a1a;
+      transition: transform 0.2s;
+    }
+    .ikonka-tugma:hover { transform: scale(1.15); }
+
+    .ikonka-son {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background-color: #f5a623;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    
+    .banner {
+      margin: 24px 40px;
+      background-color: white;
+      border-radius: 20px;
+      padding: 40px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: black;
+      line-height: 1.4;
+    }
+
+    .banner-rasm {
+      width: 200px;
+      height: 190px;
+      object-fit: contain;
+      position: absolute;
+      right: 50px;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: suzish 3s ease-in-out infinite;
+    }
+
+    @keyframes suzish {
+      0%,100% { top: 50%; }
+      50%      { top: 44%; }
+    }
+
+   
+    .bolim { padding: 0 40px 32px 40px; }
+
+    .bolim-nomi {
+      font-size: 17px;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    /* === GRID === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* === KARTA === */
+    .karta {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 16px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .karta:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+    }
+
+
+    .yurak {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #ccc;
+      transition: transform 0.2s, color 0.2s;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .yurak:hover { transform: scale(1.2); }
+    .yurak.yoqtirdi { color: #1a1a1a; }
+
+ 
+    .brend {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 18px;
+    }
+
+   
+    .karta-rasm {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 12px;
+      transition: transform 0.3s;
+    }
+    .karta:hover .karta-rasm { transform: scale(1.04); }
+
+   
+    .karta-pastki {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .karta-nom { font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .narx-blok { text-align: right; flex-shrink: 0; }
+    .narx { font-size: 14px; font-weight: 700; color: #f5a623; white-space: nowrap; }
+    .narx.chegirma { color: #e74c3c; }
+    .eski-narx { font-size: 12px; color: #999; text-decoration: line-through; }
+    .foiz { font-size: 12px; font-weight: 700; color: #e74c3c; margin-left: 4px; }
+
+
+    .reyting {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 13px;
+    }
+
+    .yulduz-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: #ddd;
+      transition: color 0.15s, transform 0.15s;
+      padding: 0;
+      line-height: 1;
+    }
+    .yulduz-btn:hover { transform: scale(1.2); }
+    .yulduz-btn.faol { color: #f5a623; }
+
+    .reyting-son {
+      font-size: 12px;
+      color: #999;
+      margin-left: 4px;
+    }
+
+    
+    footer {
+      background-color: #ffffff;
+      padding: 32px 40px;
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo { font-size: 18px; font-weight: 700; letter-spacing: 2px; }
+
+    .footer-ustun { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-ustun a {
+      text-decoration: none;
+      color: #999;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-ustun a:hover { color: #1a1a1a; }
+
+    .footer-ijtimoiy {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .footer-ijtimoiy a {
+      text-decoration: none;
+      color: #555;
+      font-size: 22px;
+      transition: transform 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .footer-ijtimoiy a:hover { transform: scale(1.2); color: #1a1a1a; }
+
+    
+    @media (max-width: 768px) {
+      header    { padding: 0 16px; }
+      .banner   { margin: 16px; padding: 24px 20px; }
+      .banner h2 { font-size: 18px; }
+      .banner-rasm { width: 130px; height: 120px; right: 16px; }
+      .bolim    { padding: 0 16px 24px; }
+      .grid     { grid-template-columns: repeat(2, 1fr); }
+      footer    { padding: 24px 16px; }
+      .header-o-rta { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">QPICK</div>
+
+    <div class="header-o-rta">
+      <!-- IcoMoon: telefon ikonkasi -->
+      <i class="icon-phone"></i>
+      <span>Telefon modelini tanlash</span>
+      <span>▾</span>
+    </div>
+
+    <div class="header-ikonkalar">
+      <!-- IcoMoon: yurak ikonkasi -->
+      <button class="ikonka-tugma">
+        <i class="icon-heart"></i>
+        <span class="ikonka-son">2</span>
+      </button>
+      <!-- IcoMoon: savat ikonkasi -->
+      <button class="ikonka-tugma">
+        <i class="icon-cart"></i>
+        <span class="ikonka-son">3</span>
+      </button>
+    </div>
+  </header>
+
+ 
+  <div class="banner">
+    <h2>iPhone 15 Pro Max<br>uchun aksessuarlar</h2>
+    <img class="banner-rasm" src="./moon/OIP (2).webp" alt="iPhone">
+  </div>
+
+ 
+  <div class="bolim">
+    <div class="bolim-nomi">Chexollar</div>
+    <div class="grid">
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)">
+          <i class="icon-heart"></i>
+        </button>
+        <img class="karta-rasm" src="./moon/chexol 15 iphone.webp" alt="Chexol">
+        <div class="karta-pastki">
+          <div class="karta-nom">Chexol</div>
+          <div class="narx-blok">
+            <div class="narx">45 000 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)">
+          <i class="icon-heart"></i>
+        </button>
+        <img class="karta-rasm" src="./moon/chexol2 iphone 15.webp" alt="Chexol">
+        <div class="karta-pastki">
+          <div class="karta-nom">Chexol</div>
+          <div class="narx-blok">
+            <div class="narx">38 000 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.5</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)">
+          <i class="icon-heart"></i>
+        </button>
+        <img class="karta-rasm" src="./moon/OIP (3).webp" alt="Chexol">
+        <div class="karta-pastki">
+          <div class="karta-nom">Chexol</div>
+          <div class="narx-blok">
+            <div class="narx">62 000 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.8</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="bolim">
+    <div class="bolim-nomi">Boshqa..</div>
+    <div class="grid">
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/iphone 15 laptop.jpg" alt="MACBOOK">
+        <div class="karta-pastki">
+          <div class="karta-nom">MACBOOK</div>
+          <div class="narx-blok">
+            <div class="narx chegirma">1,499$ <span class="foiz">-9.4%</span></div>
+            <div class="eski-narx">1,599$</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak yoqtirdi" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/iphone 15 charger.jpg" alt="Charger">
+        <div class="karta-pastki">
+          <div class="karta-nom">Charger</div>
+          <div class="narx-blok">
+            <div class="narx"></div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.5</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/iphone 15 powerbank.webp" alt="Powerbank">
+        <div class="karta-pastki">
+          <div class="karta-nom">Powerbank</div>
+          <div class="narx-blok">
+            <div class="narx">2 327 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.5</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/por.webp" alt="USB charger">
+        <div class="karta-pastki">
+          <div class="karta-nom">USB charger</div>
+          <div class="narx-blok">
+            <div class="narx chegirma">2 927 so'm <span class="foiz">-20%</span></div>
+            <div class="eski-narx">3 527 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/shnur.webp" alt="USB cable">
+        <div class="karta-pastki">
+          <div class="karta-nom">USB cable</div>
+          <div class="narx-blok">
+            <div class="narx">2 327 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.5</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/mac tab.jpg" alt="MAC TABLET">
+        <div class="karta-pastki">
+          <div class="karta-nom">MAC TABLET</div>
+          <div class="narx-blok">
+            <div class="narx">2 327 so'm</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.5</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="bolim">
+    <div class="bolim-nomi">Naushniklar</div>
+    <div class="grid">
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/iphone 15 naushnik.webp" alt="AirPods">
+        <div class="karta-pastki">
+          <div class="karta-nom">AirPods</div>
+          <div class="narx-blok">
+            <div class="narx">249$</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/iphone 15 naushnik.webp2.jpg" alt="AirPods Max">
+        <div class="karta-pastki">
+          <div class="karta-nom">AirPods Max</div>
+          <div class="narx-blok">
+            <div class="narx">549$</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+      <div class="karta">
+        <button class="yurak" onclick="toggleYurak(this)"><i class="icon-heart"></i></button>
+        <img class="karta-rasm" src="./moon/OIP (4).webp" alt="AirPods Max">
+        <div class="karta-pastki">
+          <div class="karta-nom">AirPods Max</div>
+          <div class="narx-blok">
+            <div class="narx">549$</div>
+          </div>
+        </div>
+        <div class="reyting">
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 1)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 2)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 3)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn faol" onclick="yulduzTanlash(this, 4)"><i class="icon-star-full"></i></button>
+          <button class="yulduz-btn"      onclick="yulduzTanlash(this, 5)"><i class="icon-star-full"></i></button>
+          <span class="reyting-son">4.7</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <footer>
+    <div class="footer-logo">QPICK</div>
+
+    <div class="footer-ustun">
+      <a href="#">Sevimlilar</a>
+      <a href="#">Savat</a>
+    </div>
+
+    <div class="footer-ustun">
+      <a href="#">Xizmat shartlari</a>
+      <a href="#">Aloqa</a>
+    </div>
+
+    
+    <div class="footer-ijtimoiy">
+      <a href="#" title="VK">       <i class="icon-vk"></i>        </a>
+      <a href="#" title="Instagram"> <i class="icon-instagram"></i> </a>
+      <a href="#" title="Telegram">  <i class="icon-telegram"></i>  </a>
+      <a href="#" title="Whatsapp">  <i class="icon-whatsapp"></i>  </a>
+    </div>
+  </footer>
+
+  <script>
+
+    
+    function toggleYurak(btn) {
+      btn.classList.toggle('yoqtirdi');
+    }
+
+    
+    function yulduzTanlash(bosilgan, tartib) {
+      var karta = bosilgan.closest('.karta');
+      var yulduzlar = karta.querySelectorAll('.yulduz-btn');
+      var son = karta.querySelector('.reyting-son');
+
+      yulduzlar.forEach(function(y, i) {
+        if (i < tartib) {
+          y.classList.add('faol');
+        } else {
+          y.classList.remove('faol');
+        }
+      });
+
+      
+      son.textContent = tartib + '.0';
+    }
+
+  </script>
+
+</body>
+</html>
